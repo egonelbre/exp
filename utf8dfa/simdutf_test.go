@@ -8,6 +8,7 @@ func init() {
 		valid func([]byte) bool
 	}{
 		{"lookup", Lookup},
+		{"hybrid", Hybrid},
 		{"a32x2", A32x2},
 		{"a64x4", A64x4},
 	}...)

@@ -42,6 +42,7 @@ used under simdutf's MIT license, reproduced in `simdutf.go`.
 | `S<block>x<chains>`, `SB32x2` | generated: the same, using the 32-bit table `T32` |
 | `A32x2`, `A64x4` | generated: `V32x2`, `V64x4` with the all-ASCII check done with `simd/archsimd` |
 | `Lookup` | simdutf port with `simd/archsimd` |
+| `Hybrid` | `Lookup` with a cheaper end: the scalar DFA below 16 bytes, the remainder in 16-byte chunks with an overlapping last chunk, no early exit |
 
 `go generate` regenerates `valid_gen.go` and `valid_simd_gen.go` from `gen.go`.
 
@@ -70,13 +71,13 @@ faster. `V64x4` then reaches 8.0–8.2 GiB/s on non-ASCII input, about 2.9x
 
 Apple M4 Max, GiB/s, gotip (master):
 
-| input | `utf8.Valid` | `V32x2` | `V64x4` | `A64x4` | `Lookup` |
-|---|---|---|---|---|---|
-| ascii | 93.4 | 51.0 | 71.0 | 90.1 | 78.8 |
-| chinese | 2.80 | 6.47 | 5.79 | 6.87 | 13.1 |
-| mixed | 2.31 | 6.56 | 5.77 | 6.75 | 13.2 |
-| latin | 1.94 | 6.45 | 5.82 | 6.84 | 13.2 |
-| english | 14.9 | 17.5 | 9.04 | 10.9 | 21.5 |
+| input | `utf8.Valid` | `V32x2` | `V64x4` | `A64x4` | `Lookup` | `Hybrid` |
+|---|---|---|---|---|---|---|
+| ascii | 93.4 | 51.0 | 71.0 | 90.1 | 78.8 | 105.7 |
+| chinese | 2.80 | 6.47 | 5.79 | 6.87 | 13.1 | 12.9 |
+| mixed | 2.31 | 6.56 | 5.77 | 6.75 | 13.2 | 13.0 |
+| latin | 1.94 | 6.45 | 5.82 | 6.84 | 13.2 | 12.9 |
+| english | 14.9 | 17.5 | 9.04 | 10.9 | 21.5 | 21.1 |
 
 `english` is mostly ASCII with one "é" about every 110 bytes.
 
@@ -84,6 +85,22 @@ Apple M4 Max, GiB/s, gotip (master):
 instructions, independently of the bytes before it, so it is about twice as
 fast as the best DFA on non-ASCII text. Its ASCII path is slower than
 `utf8.Valid`, which checks 64-byte blocks with plain 64-bit loads.
+
+`Hybrid` mostly helps short inputs (ns per call):
+
+| input | `utf8.Valid` | `Valid3` | `Lookup` | `Hybrid` |
+|---|---|---|---|---|
+| ascii, 16 B | 6.11 | 6.09 | 6.08 | 2.99 |
+| ascii, 32 B | 6.52 | 2.15 | 6.42 | 3.58 |
+| ascii, 63 B | 6.50 | 10.6 | 6.63 | 4.58 |
+| ascii, 100 B | 5.26 | 3.69 | 6.59 | 4.62 |
+| mixed, 16 B | 9.17 | 6.04 | 6.37 | 3.38 |
+| mixed, 63 B | 29.8 | 15.8 | 6.95 | 6.00 |
+| mixed, 200 B | 94.5 | 40.5 | 19.0 | 15.6 |
+
+Its faster ASCII loop comes from slicing the 64-byte block through an array
+pointer, which removes the bounds checks of the four 16-byte loads; it is not
+caused by dropping the early exit.
 
 The DFA itself cannot be vectorized with `simd/archsimd`: one chain per lane
 would need a lookup indexed by byte class and state (about 120 entries), but
