@@ -51,7 +51,36 @@ func init() {
 		}
 		T[b] = row
 	}
+	for b := 0; b < 256; b++ {
+		var row uint32
+		for s := 0; s < nStates; s++ {
+			row |= off32[next(s, byte(b))] << off32[s]
+		}
+		T32[b] = row
+	}
 }
+
+// Shift amounts of the states in T32. Unlike in T, the 5-bit fields overlap;
+// these offsets are chosen so that overlapping fields agree in every row.
+// TestTable32 checks them and searches for new ones if the DFA changes.
+const (
+	o32ERR  = 0
+	o32ACC  = 6
+	o32SYNC = 11
+	o32C1   = 16
+	o32C2   = 1
+	o32C3   = 18
+	o32E0   = 19
+	o32ED   = 25
+	o32F0   = 24
+	o32F4   = 30
+)
+
+var off32 = [nStates]uint32{o32ERR, o32ACC, o32SYNC, o32C1, o32C2, o32C3, o32E0, o32ED, o32F0, o32F4}
+
+// T32 is T packed into 32-bit rows, as in the article: (T32[b] >> off32[s]) & 31
+// is the shift amount of the state reached from state s on byte b.
+var T32 [256]uint32
 
 // lead returns the state after b when a new code point starts.
 func lead(b byte) int {

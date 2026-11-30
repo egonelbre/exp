@@ -4,7 +4,7 @@ package utf8dfa
 
 import "encoding/binary"
 
-// V32x2 validates 32-byte blocks with 2 interleaved chains using 8-byte word loads.
+// V32x2 validates 32-byte blocks with 2 interleaved chains using 8-byte word loads and the 64-bit table T.
 func V32x2(p []byte) bool {
 	t := &T
 	s := uint64(6 * sACC)
@@ -59,7 +59,7 @@ func V32x2(p []byte) bool {
 		c0 = t[(w2>>8)&0xff] >> (c0 & 63)
 		c0 = t[(w2>>16)&0xff] >> (c0 & 63)
 		c0 = t[(w2>>24)&0xff] >> (c0 & 63)
-		if c0&63 == 0 || c1&63 == 0 {
+		if c0&63 == 6*sERR || c1&63 == 6*sERR {
 			return false
 		}
 		s = c1
@@ -72,7 +72,7 @@ func V32x2(p []byte) bool {
 	return s == 6*sACC || s == 6*sSYNC
 }
 
-// V32x4 validates 32-byte blocks with 4 interleaved chains using 8-byte word loads.
+// V32x4 validates 32-byte blocks with 4 interleaved chains using 8-byte word loads and the 64-bit table T.
 func V32x4(p []byte) bool {
 	t := &T
 	s := uint64(6 * sACC)
@@ -137,7 +137,7 @@ func V32x4(p []byte) bool {
 		c0 = t[(w1>>24)&0xff] >> (c0 & 63)
 		c1 = t[(w2>>24)&0xff] >> (c1 & 63)
 		c2 = t[(w3>>24)&0xff] >> (c2 & 63)
-		if c0&63 == 0 || c1&63 == 0 || c2&63 == 0 || c3&63 == 0 {
+		if c0&63 == 6*sERR || c1&63 == 6*sERR || c2&63 == 6*sERR || c3&63 == 6*sERR {
 			return false
 		}
 		s = c3
@@ -150,7 +150,7 @@ func V32x4(p []byte) bool {
 	return s == 6*sACC || s == 6*sSYNC
 }
 
-// V64x4 validates 64-byte blocks with 4 interleaved chains using 8-byte word loads.
+// V64x4 validates 64-byte blocks with 4 interleaved chains using 8-byte word loads and the 64-bit table T.
 func V64x4(p []byte) bool {
 	t := &T
 	s := uint64(6 * sACC)
@@ -251,7 +251,7 @@ func V64x4(p []byte) bool {
 		c0 = t[(w2>>24)&0xff] >> (c0 & 63)
 		c1 = t[(w4>>24)&0xff] >> (c1 & 63)
 		c2 = t[(w6>>24)&0xff] >> (c2 & 63)
-		if c0&63 == 0 || c1&63 == 0 || c2&63 == 0 || c3&63 == 0 {
+		if c0&63 == 6*sERR || c1&63 == 6*sERR || c2&63 == 6*sERR || c3&63 == 6*sERR {
 			return false
 		}
 		s = c3
@@ -264,7 +264,7 @@ func V64x4(p []byte) bool {
 	return s == 6*sACC || s == 6*sSYNC
 }
 
-// V64x8 validates 64-byte blocks with 8 interleaved chains using 8-byte word loads.
+// V64x8 validates 64-byte blocks with 8 interleaved chains using 8-byte word loads and the 64-bit table T.
 func V64x8(p []byte) bool {
 	t := &T
 	s := uint64(6 * sACC)
@@ -385,7 +385,7 @@ func V64x8(p []byte) bool {
 		c4 = t[(w5>>24)&0xff] >> (c4 & 63)
 		c5 = t[(w6>>24)&0xff] >> (c5 & 63)
 		c6 = t[(w7>>24)&0xff] >> (c6 & 63)
-		if c0&63 == 0 || c1&63 == 0 || c2&63 == 0 || c3&63 == 0 || c4&63 == 0 || c5&63 == 0 || c6&63 == 0 || c7&63 == 0 {
+		if c0&63 == 6*sERR || c1&63 == 6*sERR || c2&63 == 6*sERR || c3&63 == 6*sERR || c4&63 == 6*sERR || c5&63 == 6*sERR || c6&63 == 6*sERR || c7&63 == 6*sERR {
 			return false
 		}
 		s = c7
@@ -398,7 +398,7 @@ func V64x8(p []byte) bool {
 	return s == 6*sACC || s == 6*sSYNC
 }
 
-// V128x8 validates 128-byte blocks with 8 interleaved chains using 8-byte word loads.
+// V128x8 validates 128-byte blocks with 8 interleaved chains using 8-byte word loads and the 64-bit table T.
 func V128x8(p []byte) bool {
 	t := &T
 	s := uint64(6 * sACC)
@@ -591,7 +591,7 @@ func V128x8(p []byte) bool {
 		c4 = t[(w10>>24)&0xff] >> (c4 & 63)
 		c5 = t[(w12>>24)&0xff] >> (c5 & 63)
 		c6 = t[(w14>>24)&0xff] >> (c6 & 63)
-		if c0&63 == 0 || c1&63 == 0 || c2&63 == 0 || c3&63 == 0 || c4&63 == 0 || c5&63 == 0 || c6&63 == 0 || c7&63 == 0 {
+		if c0&63 == 6*sERR || c1&63 == 6*sERR || c2&63 == 6*sERR || c3&63 == 6*sERR || c4&63 == 6*sERR || c5&63 == 6*sERR || c6&63 == 6*sERR || c7&63 == 6*sERR {
 			return false
 		}
 		s = c7
@@ -604,7 +604,7 @@ func V128x8(p []byte) bool {
 	return s == 6*sACC || s == 6*sSYNC
 }
 
-// B32x2 validates 32-byte blocks with 2 interleaved chains using byte loads.
+// B32x2 validates 32-byte blocks with 2 interleaved chains using byte loads and the 64-bit table T.
 func B32x2(p []byte) bool {
 	t := &T
 	s := uint64(6 * sACC)
@@ -659,7 +659,7 @@ func B32x2(p []byte) bool {
 		c0 = t[q[17]] >> (c0 & 63)
 		c0 = t[q[18]] >> (c0 & 63)
 		c0 = t[q[19]] >> (c0 & 63)
-		if c0&63 == 0 || c1&63 == 0 {
+		if c0&63 == 6*sERR || c1&63 == 6*sERR {
 			return false
 		}
 		s = c1
@@ -672,7 +672,7 @@ func B32x2(p []byte) bool {
 	return s == 6*sACC || s == 6*sSYNC
 }
 
-// B32x3 validates 32-byte blocks with 3 interleaved chains using byte loads.
+// B32x3 validates 32-byte blocks with 3 interleaved chains using byte loads and the 64-bit table T.
 func B32x3(p []byte) bool {
 	t := &T
 	s := uint64(6 * sACC)
@@ -732,7 +732,7 @@ func B32x3(p []byte) bool {
 		c1 = t[q[22]] >> (c1 & 63)
 		c0 = t[q[13]] >> (c0 & 63)
 		c1 = t[q[23]] >> (c1 & 63)
-		if c0&63 == 0 || c1&63 == 0 || c2&63 == 0 {
+		if c0&63 == 6*sERR || c1&63 == 6*sERR || c2&63 == 6*sERR {
 			return false
 		}
 		s = c2
@@ -745,7 +745,7 @@ func B32x3(p []byte) bool {
 	return s == 6*sACC || s == 6*sSYNC
 }
 
-// B64x2 validates 64-byte blocks with 2 interleaved chains using byte loads.
+// B64x2 validates 64-byte blocks with 2 interleaved chains using byte loads and the 64-bit table T.
 func B64x2(p []byte) bool {
 	t := &T
 	s := uint64(6 * sACC)
@@ -836,7 +836,7 @@ func B64x2(p []byte) bool {
 		c0 = t[q[33]] >> (c0 & 63)
 		c0 = t[q[34]] >> (c0 & 63)
 		c0 = t[q[35]] >> (c0 & 63)
-		if c0&63 == 0 || c1&63 == 0 {
+		if c0&63 == 6*sERR || c1&63 == 6*sERR {
 			return false
 		}
 		s = c1
@@ -849,7 +849,7 @@ func B64x2(p []byte) bool {
 	return s == 6*sACC || s == 6*sSYNC
 }
 
-// B64x3 validates 64-byte blocks with 3 interleaved chains using byte loads.
+// B64x3 validates 64-byte blocks with 3 interleaved chains using byte loads and the 64-bit table T.
 func B64x3(p []byte) bool {
 	t := &T
 	s := uint64(6 * sACC)
@@ -945,7 +945,7 @@ func B64x3(p []byte) bool {
 		c1 = t[q[44]] >> (c1 & 63)
 		c0 = t[q[24]] >> (c0 & 63)
 		c1 = t[q[45]] >> (c1 & 63)
-		if c0&63 == 0 || c1&63 == 0 || c2&63 == 0 {
+		if c0&63 == 6*sERR || c1&63 == 6*sERR || c2&63 == 6*sERR {
 			return false
 		}
 		s = c2
@@ -958,7 +958,7 @@ func B64x3(p []byte) bool {
 	return s == 6*sACC || s == 6*sSYNC
 }
 
-// B64x4 validates 64-byte blocks with 4 interleaved chains using byte loads.
+// B64x4 validates 64-byte blocks with 4 interleaved chains using byte loads and the 64-bit table T.
 func B64x4(p []byte) bool {
 	t := &T
 	s := uint64(6 * sACC)
@@ -1059,7 +1059,7 @@ func B64x4(p []byte) bool {
 		c0 = t[q[19]] >> (c0 & 63)
 		c1 = t[q[35]] >> (c1 & 63)
 		c2 = t[q[51]] >> (c2 & 63)
-		if c0&63 == 0 || c1&63 == 0 || c2&63 == 0 || c3&63 == 0 {
+		if c0&63 == 6*sERR || c1&63 == 6*sERR || c2&63 == 6*sERR || c3&63 == 6*sERR {
 			return false
 		}
 		s = c3
@@ -1070,4 +1070,466 @@ func B64x4(p []byte) bool {
 	}
 	s &= 63
 	return s == 6*sACC || s == 6*sSYNC
+}
+
+// S32x2 validates 32-byte blocks with 2 interleaved chains using 8-byte word loads and the 32-bit table T32.
+func S32x2(p []byte) bool {
+	t := &T32
+	s := uint32(o32ACC)
+	for len(p) >= 32 {
+		q := p[:32:32]
+		w0 := binary.LittleEndian.Uint64(q[0:])
+		w1 := binary.LittleEndian.Uint64(q[8:])
+		w2 := binary.LittleEndian.Uint64(q[16:])
+		w3 := binary.LittleEndian.Uint64(q[24:])
+		if (w0|w1|w2|w3)&0x8080808080808080 == 0 {
+			if m := s & 31; m == o32ACC || m == o32SYNC {
+				s = o32ACC
+				p = p[32:]
+				continue
+			}
+		}
+		c0 := s
+		c1 := uint32(o32SYNC)
+		c0 = t[(w0>>0)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>0)&0xff] >> (c1 & 31)
+		c0 = t[(w0>>8)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>8)&0xff] >> (c1 & 31)
+		c0 = t[(w0>>16)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>16)&0xff] >> (c1 & 31)
+		c0 = t[(w0>>24)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>24)&0xff] >> (c1 & 31)
+		c0 = t[(w0>>32)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>32)&0xff] >> (c1 & 31)
+		c0 = t[(w0>>40)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>40)&0xff] >> (c1 & 31)
+		c0 = t[(w0>>48)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>48)&0xff] >> (c1 & 31)
+		c0 = t[(w0>>56)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>56)&0xff] >> (c1 & 31)
+		c0 = t[(w1>>0)&0xff] >> (c0 & 31)
+		c1 = t[(w3>>0)&0xff] >> (c1 & 31)
+		c0 = t[(w1>>8)&0xff] >> (c0 & 31)
+		c1 = t[(w3>>8)&0xff] >> (c1 & 31)
+		c0 = t[(w1>>16)&0xff] >> (c0 & 31)
+		c1 = t[(w3>>16)&0xff] >> (c1 & 31)
+		c0 = t[(w1>>24)&0xff] >> (c0 & 31)
+		c1 = t[(w3>>24)&0xff] >> (c1 & 31)
+		c0 = t[(w1>>32)&0xff] >> (c0 & 31)
+		c1 = t[(w3>>32)&0xff] >> (c1 & 31)
+		c0 = t[(w1>>40)&0xff] >> (c0 & 31)
+		c1 = t[(w3>>40)&0xff] >> (c1 & 31)
+		c0 = t[(w1>>48)&0xff] >> (c0 & 31)
+		c1 = t[(w3>>48)&0xff] >> (c1 & 31)
+		c0 = t[(w1>>56)&0xff] >> (c0 & 31)
+		c1 = t[(w3>>56)&0xff] >> (c1 & 31)
+		c0 = t[(w2>>0)&0xff] >> (c0 & 31)
+		c0 = t[(w2>>8)&0xff] >> (c0 & 31)
+		c0 = t[(w2>>16)&0xff] >> (c0 & 31)
+		c0 = t[(w2>>24)&0xff] >> (c0 & 31)
+		if c0&31 == o32ERR || c1&31 == o32ERR {
+			return false
+		}
+		s = c1
+		p = p[32:]
+	}
+	for _, b := range p {
+		s = t[b] >> (s & 31)
+	}
+	s &= 31
+	return s == o32ACC || s == o32SYNC
+}
+
+// S32x4 validates 32-byte blocks with 4 interleaved chains using 8-byte word loads and the 32-bit table T32.
+func S32x4(p []byte) bool {
+	t := &T32
+	s := uint32(o32ACC)
+	for len(p) >= 32 {
+		q := p[:32:32]
+		w0 := binary.LittleEndian.Uint64(q[0:])
+		w1 := binary.LittleEndian.Uint64(q[8:])
+		w2 := binary.LittleEndian.Uint64(q[16:])
+		w3 := binary.LittleEndian.Uint64(q[24:])
+		if (w0|w1|w2|w3)&0x8080808080808080 == 0 {
+			if m := s & 31; m == o32ACC || m == o32SYNC {
+				s = o32ACC
+				p = p[32:]
+				continue
+			}
+		}
+		c0 := s
+		c1 := uint32(o32SYNC)
+		c2 := uint32(o32SYNC)
+		c3 := uint32(o32SYNC)
+		c0 = t[(w0>>0)&0xff] >> (c0 & 31)
+		c1 = t[(w1>>0)&0xff] >> (c1 & 31)
+		c2 = t[(w2>>0)&0xff] >> (c2 & 31)
+		c3 = t[(w3>>0)&0xff] >> (c3 & 31)
+		c0 = t[(w0>>8)&0xff] >> (c0 & 31)
+		c1 = t[(w1>>8)&0xff] >> (c1 & 31)
+		c2 = t[(w2>>8)&0xff] >> (c2 & 31)
+		c3 = t[(w3>>8)&0xff] >> (c3 & 31)
+		c0 = t[(w0>>16)&0xff] >> (c0 & 31)
+		c1 = t[(w1>>16)&0xff] >> (c1 & 31)
+		c2 = t[(w2>>16)&0xff] >> (c2 & 31)
+		c3 = t[(w3>>16)&0xff] >> (c3 & 31)
+		c0 = t[(w0>>24)&0xff] >> (c0 & 31)
+		c1 = t[(w1>>24)&0xff] >> (c1 & 31)
+		c2 = t[(w2>>24)&0xff] >> (c2 & 31)
+		c3 = t[(w3>>24)&0xff] >> (c3 & 31)
+		c0 = t[(w0>>32)&0xff] >> (c0 & 31)
+		c1 = t[(w1>>32)&0xff] >> (c1 & 31)
+		c2 = t[(w2>>32)&0xff] >> (c2 & 31)
+		c3 = t[(w3>>32)&0xff] >> (c3 & 31)
+		c0 = t[(w0>>40)&0xff] >> (c0 & 31)
+		c1 = t[(w1>>40)&0xff] >> (c1 & 31)
+		c2 = t[(w2>>40)&0xff] >> (c2 & 31)
+		c3 = t[(w3>>40)&0xff] >> (c3 & 31)
+		c0 = t[(w0>>48)&0xff] >> (c0 & 31)
+		c1 = t[(w1>>48)&0xff] >> (c1 & 31)
+		c2 = t[(w2>>48)&0xff] >> (c2 & 31)
+		c3 = t[(w3>>48)&0xff] >> (c3 & 31)
+		c0 = t[(w0>>56)&0xff] >> (c0 & 31)
+		c1 = t[(w1>>56)&0xff] >> (c1 & 31)
+		c2 = t[(w2>>56)&0xff] >> (c2 & 31)
+		c3 = t[(w3>>56)&0xff] >> (c3 & 31)
+		c0 = t[(w1>>0)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>0)&0xff] >> (c1 & 31)
+		c2 = t[(w3>>0)&0xff] >> (c2 & 31)
+		c0 = t[(w1>>8)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>8)&0xff] >> (c1 & 31)
+		c2 = t[(w3>>8)&0xff] >> (c2 & 31)
+		c0 = t[(w1>>16)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>16)&0xff] >> (c1 & 31)
+		c2 = t[(w3>>16)&0xff] >> (c2 & 31)
+		c0 = t[(w1>>24)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>24)&0xff] >> (c1 & 31)
+		c2 = t[(w3>>24)&0xff] >> (c2 & 31)
+		if c0&31 == o32ERR || c1&31 == o32ERR || c2&31 == o32ERR || c3&31 == o32ERR {
+			return false
+		}
+		s = c3
+		p = p[32:]
+	}
+	for _, b := range p {
+		s = t[b] >> (s & 31)
+	}
+	s &= 31
+	return s == o32ACC || s == o32SYNC
+}
+
+// S64x4 validates 64-byte blocks with 4 interleaved chains using 8-byte word loads and the 32-bit table T32.
+func S64x4(p []byte) bool {
+	t := &T32
+	s := uint32(o32ACC)
+	for len(p) >= 64 {
+		q := p[:64:64]
+		w0 := binary.LittleEndian.Uint64(q[0:])
+		w1 := binary.LittleEndian.Uint64(q[8:])
+		w2 := binary.LittleEndian.Uint64(q[16:])
+		w3 := binary.LittleEndian.Uint64(q[24:])
+		w4 := binary.LittleEndian.Uint64(q[32:])
+		w5 := binary.LittleEndian.Uint64(q[40:])
+		w6 := binary.LittleEndian.Uint64(q[48:])
+		w7 := binary.LittleEndian.Uint64(q[56:])
+		if (w0|w1|w2|w3|w4|w5|w6|w7)&0x8080808080808080 == 0 {
+			if m := s & 31; m == o32ACC || m == o32SYNC {
+				s = o32ACC
+				p = p[64:]
+				continue
+			}
+		}
+		c0 := s
+		c1 := uint32(o32SYNC)
+		c2 := uint32(o32SYNC)
+		c3 := uint32(o32SYNC)
+		c0 = t[(w0>>0)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>0)&0xff] >> (c1 & 31)
+		c2 = t[(w4>>0)&0xff] >> (c2 & 31)
+		c3 = t[(w6>>0)&0xff] >> (c3 & 31)
+		c0 = t[(w0>>8)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>8)&0xff] >> (c1 & 31)
+		c2 = t[(w4>>8)&0xff] >> (c2 & 31)
+		c3 = t[(w6>>8)&0xff] >> (c3 & 31)
+		c0 = t[(w0>>16)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>16)&0xff] >> (c1 & 31)
+		c2 = t[(w4>>16)&0xff] >> (c2 & 31)
+		c3 = t[(w6>>16)&0xff] >> (c3 & 31)
+		c0 = t[(w0>>24)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>24)&0xff] >> (c1 & 31)
+		c2 = t[(w4>>24)&0xff] >> (c2 & 31)
+		c3 = t[(w6>>24)&0xff] >> (c3 & 31)
+		c0 = t[(w0>>32)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>32)&0xff] >> (c1 & 31)
+		c2 = t[(w4>>32)&0xff] >> (c2 & 31)
+		c3 = t[(w6>>32)&0xff] >> (c3 & 31)
+		c0 = t[(w0>>40)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>40)&0xff] >> (c1 & 31)
+		c2 = t[(w4>>40)&0xff] >> (c2 & 31)
+		c3 = t[(w6>>40)&0xff] >> (c3 & 31)
+		c0 = t[(w0>>48)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>48)&0xff] >> (c1 & 31)
+		c2 = t[(w4>>48)&0xff] >> (c2 & 31)
+		c3 = t[(w6>>48)&0xff] >> (c3 & 31)
+		c0 = t[(w0>>56)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>56)&0xff] >> (c1 & 31)
+		c2 = t[(w4>>56)&0xff] >> (c2 & 31)
+		c3 = t[(w6>>56)&0xff] >> (c3 & 31)
+		c0 = t[(w1>>0)&0xff] >> (c0 & 31)
+		c1 = t[(w3>>0)&0xff] >> (c1 & 31)
+		c2 = t[(w5>>0)&0xff] >> (c2 & 31)
+		c3 = t[(w7>>0)&0xff] >> (c3 & 31)
+		c0 = t[(w1>>8)&0xff] >> (c0 & 31)
+		c1 = t[(w3>>8)&0xff] >> (c1 & 31)
+		c2 = t[(w5>>8)&0xff] >> (c2 & 31)
+		c3 = t[(w7>>8)&0xff] >> (c3 & 31)
+		c0 = t[(w1>>16)&0xff] >> (c0 & 31)
+		c1 = t[(w3>>16)&0xff] >> (c1 & 31)
+		c2 = t[(w5>>16)&0xff] >> (c2 & 31)
+		c3 = t[(w7>>16)&0xff] >> (c3 & 31)
+		c0 = t[(w1>>24)&0xff] >> (c0 & 31)
+		c1 = t[(w3>>24)&0xff] >> (c1 & 31)
+		c2 = t[(w5>>24)&0xff] >> (c2 & 31)
+		c3 = t[(w7>>24)&0xff] >> (c3 & 31)
+		c0 = t[(w1>>32)&0xff] >> (c0 & 31)
+		c1 = t[(w3>>32)&0xff] >> (c1 & 31)
+		c2 = t[(w5>>32)&0xff] >> (c2 & 31)
+		c3 = t[(w7>>32)&0xff] >> (c3 & 31)
+		c0 = t[(w1>>40)&0xff] >> (c0 & 31)
+		c1 = t[(w3>>40)&0xff] >> (c1 & 31)
+		c2 = t[(w5>>40)&0xff] >> (c2 & 31)
+		c3 = t[(w7>>40)&0xff] >> (c3 & 31)
+		c0 = t[(w1>>48)&0xff] >> (c0 & 31)
+		c1 = t[(w3>>48)&0xff] >> (c1 & 31)
+		c2 = t[(w5>>48)&0xff] >> (c2 & 31)
+		c3 = t[(w7>>48)&0xff] >> (c3 & 31)
+		c0 = t[(w1>>56)&0xff] >> (c0 & 31)
+		c1 = t[(w3>>56)&0xff] >> (c1 & 31)
+		c2 = t[(w5>>56)&0xff] >> (c2 & 31)
+		c3 = t[(w7>>56)&0xff] >> (c3 & 31)
+		c0 = t[(w2>>0)&0xff] >> (c0 & 31)
+		c1 = t[(w4>>0)&0xff] >> (c1 & 31)
+		c2 = t[(w6>>0)&0xff] >> (c2 & 31)
+		c0 = t[(w2>>8)&0xff] >> (c0 & 31)
+		c1 = t[(w4>>8)&0xff] >> (c1 & 31)
+		c2 = t[(w6>>8)&0xff] >> (c2 & 31)
+		c0 = t[(w2>>16)&0xff] >> (c0 & 31)
+		c1 = t[(w4>>16)&0xff] >> (c1 & 31)
+		c2 = t[(w6>>16)&0xff] >> (c2 & 31)
+		c0 = t[(w2>>24)&0xff] >> (c0 & 31)
+		c1 = t[(w4>>24)&0xff] >> (c1 & 31)
+		c2 = t[(w6>>24)&0xff] >> (c2 & 31)
+		if c0&31 == o32ERR || c1&31 == o32ERR || c2&31 == o32ERR || c3&31 == o32ERR {
+			return false
+		}
+		s = c3
+		p = p[64:]
+	}
+	for _, b := range p {
+		s = t[b] >> (s & 31)
+	}
+	s &= 31
+	return s == o32ACC || s == o32SYNC
+}
+
+// S64x8 validates 64-byte blocks with 8 interleaved chains using 8-byte word loads and the 32-bit table T32.
+func S64x8(p []byte) bool {
+	t := &T32
+	s := uint32(o32ACC)
+	for len(p) >= 64 {
+		q := p[:64:64]
+		w0 := binary.LittleEndian.Uint64(q[0:])
+		w1 := binary.LittleEndian.Uint64(q[8:])
+		w2 := binary.LittleEndian.Uint64(q[16:])
+		w3 := binary.LittleEndian.Uint64(q[24:])
+		w4 := binary.LittleEndian.Uint64(q[32:])
+		w5 := binary.LittleEndian.Uint64(q[40:])
+		w6 := binary.LittleEndian.Uint64(q[48:])
+		w7 := binary.LittleEndian.Uint64(q[56:])
+		if (w0|w1|w2|w3|w4|w5|w6|w7)&0x8080808080808080 == 0 {
+			if m := s & 31; m == o32ACC || m == o32SYNC {
+				s = o32ACC
+				p = p[64:]
+				continue
+			}
+		}
+		c0 := s
+		c1 := uint32(o32SYNC)
+		c2 := uint32(o32SYNC)
+		c3 := uint32(o32SYNC)
+		c4 := uint32(o32SYNC)
+		c5 := uint32(o32SYNC)
+		c6 := uint32(o32SYNC)
+		c7 := uint32(o32SYNC)
+		c0 = t[(w0>>0)&0xff] >> (c0 & 31)
+		c1 = t[(w1>>0)&0xff] >> (c1 & 31)
+		c2 = t[(w2>>0)&0xff] >> (c2 & 31)
+		c3 = t[(w3>>0)&0xff] >> (c3 & 31)
+		c4 = t[(w4>>0)&0xff] >> (c4 & 31)
+		c5 = t[(w5>>0)&0xff] >> (c5 & 31)
+		c6 = t[(w6>>0)&0xff] >> (c6 & 31)
+		c7 = t[(w7>>0)&0xff] >> (c7 & 31)
+		c0 = t[(w0>>8)&0xff] >> (c0 & 31)
+		c1 = t[(w1>>8)&0xff] >> (c1 & 31)
+		c2 = t[(w2>>8)&0xff] >> (c2 & 31)
+		c3 = t[(w3>>8)&0xff] >> (c3 & 31)
+		c4 = t[(w4>>8)&0xff] >> (c4 & 31)
+		c5 = t[(w5>>8)&0xff] >> (c5 & 31)
+		c6 = t[(w6>>8)&0xff] >> (c6 & 31)
+		c7 = t[(w7>>8)&0xff] >> (c7 & 31)
+		c0 = t[(w0>>16)&0xff] >> (c0 & 31)
+		c1 = t[(w1>>16)&0xff] >> (c1 & 31)
+		c2 = t[(w2>>16)&0xff] >> (c2 & 31)
+		c3 = t[(w3>>16)&0xff] >> (c3 & 31)
+		c4 = t[(w4>>16)&0xff] >> (c4 & 31)
+		c5 = t[(w5>>16)&0xff] >> (c5 & 31)
+		c6 = t[(w6>>16)&0xff] >> (c6 & 31)
+		c7 = t[(w7>>16)&0xff] >> (c7 & 31)
+		c0 = t[(w0>>24)&0xff] >> (c0 & 31)
+		c1 = t[(w1>>24)&0xff] >> (c1 & 31)
+		c2 = t[(w2>>24)&0xff] >> (c2 & 31)
+		c3 = t[(w3>>24)&0xff] >> (c3 & 31)
+		c4 = t[(w4>>24)&0xff] >> (c4 & 31)
+		c5 = t[(w5>>24)&0xff] >> (c5 & 31)
+		c6 = t[(w6>>24)&0xff] >> (c6 & 31)
+		c7 = t[(w7>>24)&0xff] >> (c7 & 31)
+		c0 = t[(w0>>32)&0xff] >> (c0 & 31)
+		c1 = t[(w1>>32)&0xff] >> (c1 & 31)
+		c2 = t[(w2>>32)&0xff] >> (c2 & 31)
+		c3 = t[(w3>>32)&0xff] >> (c3 & 31)
+		c4 = t[(w4>>32)&0xff] >> (c4 & 31)
+		c5 = t[(w5>>32)&0xff] >> (c5 & 31)
+		c6 = t[(w6>>32)&0xff] >> (c6 & 31)
+		c7 = t[(w7>>32)&0xff] >> (c7 & 31)
+		c0 = t[(w0>>40)&0xff] >> (c0 & 31)
+		c1 = t[(w1>>40)&0xff] >> (c1 & 31)
+		c2 = t[(w2>>40)&0xff] >> (c2 & 31)
+		c3 = t[(w3>>40)&0xff] >> (c3 & 31)
+		c4 = t[(w4>>40)&0xff] >> (c4 & 31)
+		c5 = t[(w5>>40)&0xff] >> (c5 & 31)
+		c6 = t[(w6>>40)&0xff] >> (c6 & 31)
+		c7 = t[(w7>>40)&0xff] >> (c7 & 31)
+		c0 = t[(w0>>48)&0xff] >> (c0 & 31)
+		c1 = t[(w1>>48)&0xff] >> (c1 & 31)
+		c2 = t[(w2>>48)&0xff] >> (c2 & 31)
+		c3 = t[(w3>>48)&0xff] >> (c3 & 31)
+		c4 = t[(w4>>48)&0xff] >> (c4 & 31)
+		c5 = t[(w5>>48)&0xff] >> (c5 & 31)
+		c6 = t[(w6>>48)&0xff] >> (c6 & 31)
+		c7 = t[(w7>>48)&0xff] >> (c7 & 31)
+		c0 = t[(w0>>56)&0xff] >> (c0 & 31)
+		c1 = t[(w1>>56)&0xff] >> (c1 & 31)
+		c2 = t[(w2>>56)&0xff] >> (c2 & 31)
+		c3 = t[(w3>>56)&0xff] >> (c3 & 31)
+		c4 = t[(w4>>56)&0xff] >> (c4 & 31)
+		c5 = t[(w5>>56)&0xff] >> (c5 & 31)
+		c6 = t[(w6>>56)&0xff] >> (c6 & 31)
+		c7 = t[(w7>>56)&0xff] >> (c7 & 31)
+		c0 = t[(w1>>0)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>0)&0xff] >> (c1 & 31)
+		c2 = t[(w3>>0)&0xff] >> (c2 & 31)
+		c3 = t[(w4>>0)&0xff] >> (c3 & 31)
+		c4 = t[(w5>>0)&0xff] >> (c4 & 31)
+		c5 = t[(w6>>0)&0xff] >> (c5 & 31)
+		c6 = t[(w7>>0)&0xff] >> (c6 & 31)
+		c0 = t[(w1>>8)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>8)&0xff] >> (c1 & 31)
+		c2 = t[(w3>>8)&0xff] >> (c2 & 31)
+		c3 = t[(w4>>8)&0xff] >> (c3 & 31)
+		c4 = t[(w5>>8)&0xff] >> (c4 & 31)
+		c5 = t[(w6>>8)&0xff] >> (c5 & 31)
+		c6 = t[(w7>>8)&0xff] >> (c6 & 31)
+		c0 = t[(w1>>16)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>16)&0xff] >> (c1 & 31)
+		c2 = t[(w3>>16)&0xff] >> (c2 & 31)
+		c3 = t[(w4>>16)&0xff] >> (c3 & 31)
+		c4 = t[(w5>>16)&0xff] >> (c4 & 31)
+		c5 = t[(w6>>16)&0xff] >> (c5 & 31)
+		c6 = t[(w7>>16)&0xff] >> (c6 & 31)
+		c0 = t[(w1>>24)&0xff] >> (c0 & 31)
+		c1 = t[(w2>>24)&0xff] >> (c1 & 31)
+		c2 = t[(w3>>24)&0xff] >> (c2 & 31)
+		c3 = t[(w4>>24)&0xff] >> (c3 & 31)
+		c4 = t[(w5>>24)&0xff] >> (c4 & 31)
+		c5 = t[(w6>>24)&0xff] >> (c5 & 31)
+		c6 = t[(w7>>24)&0xff] >> (c6 & 31)
+		if c0&31 == o32ERR || c1&31 == o32ERR || c2&31 == o32ERR || c3&31 == o32ERR || c4&31 == o32ERR || c5&31 == o32ERR || c6&31 == o32ERR || c7&31 == o32ERR {
+			return false
+		}
+		s = c7
+		p = p[64:]
+	}
+	for _, b := range p {
+		s = t[b] >> (s & 31)
+	}
+	s &= 31
+	return s == o32ACC || s == o32SYNC
+}
+
+// SB32x2 validates 32-byte blocks with 2 interleaved chains using byte loads and the 32-bit table T32.
+func SB32x2(p []byte) bool {
+	t := &T32
+	s := uint32(o32ACC)
+	for len(p) >= 32 {
+		q := p[:32:32]
+		w0 := binary.LittleEndian.Uint64(q[0:])
+		w1 := binary.LittleEndian.Uint64(q[8:])
+		w2 := binary.LittleEndian.Uint64(q[16:])
+		w3 := binary.LittleEndian.Uint64(q[24:])
+		if (w0|w1|w2|w3)&0x8080808080808080 == 0 {
+			if m := s & 31; m == o32ACC || m == o32SYNC {
+				s = o32ACC
+				p = p[32:]
+				continue
+			}
+		}
+		c0 := s
+		c1 := uint32(o32SYNC)
+		c0 = t[q[0]] >> (c0 & 31)
+		c1 = t[q[16]] >> (c1 & 31)
+		c0 = t[q[1]] >> (c0 & 31)
+		c1 = t[q[17]] >> (c1 & 31)
+		c0 = t[q[2]] >> (c0 & 31)
+		c1 = t[q[18]] >> (c1 & 31)
+		c0 = t[q[3]] >> (c0 & 31)
+		c1 = t[q[19]] >> (c1 & 31)
+		c0 = t[q[4]] >> (c0 & 31)
+		c1 = t[q[20]] >> (c1 & 31)
+		c0 = t[q[5]] >> (c0 & 31)
+		c1 = t[q[21]] >> (c1 & 31)
+		c0 = t[q[6]] >> (c0 & 31)
+		c1 = t[q[22]] >> (c1 & 31)
+		c0 = t[q[7]] >> (c0 & 31)
+		c1 = t[q[23]] >> (c1 & 31)
+		c0 = t[q[8]] >> (c0 & 31)
+		c1 = t[q[24]] >> (c1 & 31)
+		c0 = t[q[9]] >> (c0 & 31)
+		c1 = t[q[25]] >> (c1 & 31)
+		c0 = t[q[10]] >> (c0 & 31)
+		c1 = t[q[26]] >> (c1 & 31)
+		c0 = t[q[11]] >> (c0 & 31)
+		c1 = t[q[27]] >> (c1 & 31)
+		c0 = t[q[12]] >> (c0 & 31)
+		c1 = t[q[28]] >> (c1 & 31)
+		c0 = t[q[13]] >> (c0 & 31)
+		c1 = t[q[29]] >> (c1 & 31)
+		c0 = t[q[14]] >> (c0 & 31)
+		c1 = t[q[30]] >> (c1 & 31)
+		c0 = t[q[15]] >> (c0 & 31)
+		c1 = t[q[31]] >> (c1 & 31)
+		c0 = t[q[16]] >> (c0 & 31)
+		c0 = t[q[17]] >> (c0 & 31)
+		c0 = t[q[18]] >> (c0 & 31)
+		c0 = t[q[19]] >> (c0 & 31)
+		if c0&31 == o32ERR || c1&31 == o32ERR {
+			return false
+		}
+		s = c1
+		p = p[32:]
+	}
+	for _, b := range p {
+		s = t[b] >> (s & 31)
+	}
+	s &= 31
+	return s == o32ACC || s == o32SYNC
 }
